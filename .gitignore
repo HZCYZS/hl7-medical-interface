@@ -1,0 +1,6 @@
+APPLICATION.md
+TASK.md
+*.zip
+*.docx
+.env*
+project*.config.json
