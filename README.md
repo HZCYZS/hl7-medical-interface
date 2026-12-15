@@ -18,6 +18,15 @@ Contributed to a paid project integrating a diagnostic device with a laboratory 
 
 结果上报使用 ORU^R01；需要应答时，接口核对消息控制 ID 和 AA 状态。查询使用 QRY^Q02，先检查确认与查询状态，再接收结果并回送 ACK。查询数据在接口实现中按 DSR^Q03 处理。
 
+## 项目源码
+
+这里收录的是我在合作期间编写并交接的阶段版本，用于后续开发。
+
+- [hl7_api.cpp](src/hl7_api.cpp)实现 HL7 消息与 JSON 转换、TCP 通信和应答处理。
+- [log_to_fd.cpp](src/log_to_fd.cpp)提供日志输出，[utf8_gbk.h](src/utf8_gbk.h)处理字符编码转换。
+- [build.arm.sh](src/build.arm.sh)使用 `arm-linux-gnueabihf-g++`，构建目标为 ARM Linux 共享库 `Debug/hl7_api.so`。脚本会重建 `Debug/` 目录。
+- JSON 处理依赖 nlohmann/json 3.11.3。随源码附有[该依赖的 MIT 许可](src/LICENSE.nlohmann-json)。
+
 ## 演示
 
 [虚构应答报文与字段解读](examples/ack.md)
